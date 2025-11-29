@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Escolar</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --bg: #183018;
+      --surface: rgba(1, 68, 19, 0.867);
+      --border: #1f2937;
+      --text: #d1fae5;
+      --muted: #a7f3d0;
+      --primary: #10b981;
+      --secondary: #84cc16;
+      --accent: #22c55e;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    canvas {
+      max-width: 400px;  
+      max-height: 400px; 
+      margin: 0 auto;     
+      display: block;
+}
+  </style>
+</head>
+
+<header class="header">
+    <div class="container">
+      <h1>Saneamento básico nas escolas de Recife</h1>
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="login.html">Login</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+<body>
+  <div class="container">
+    <div class="card">
+      <h3>Distribuição do Tipo de Esgoto</h3>
+      <canvas id="chartEsgoto"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Serviço de Coleta e Reciclagem</h3>
+      <canvas id="chartLixo"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Quantidade de Escolas por Município</h3>
+      <canvas id="chartMunicipio"></canvas>
+    </div>
+  </div>
+
+  <script>
+  Chart.defaults.color = "#ffffff";   
+  Chart.defaults.borderColor = "#1f2937"; 
+  Chart.defaults.font.family = "Inter, system-ui, Arial, sans-serif";
+
+  const verdeMusgo = "#0b3d2e";
+  const verdeFloresta = "#14532d";
+  const verdeEsmeralda = "#10b981";
+  const verdeLimão = "#84cc16";
+  const verdePrimavera = "#22c55e";
+
+  const dadosEsgoto = { labels: ["Rede pública", "Fossa"], values: [950, 285] };
+  const dadosLixo = { labels: ["Com coleta", "Sem coleta", "Reciclagem"], values: [1000, 50, 200] };
+  const dadosMunicipio = { labels: ["Recife"], values: [1200] };
+
+  new Chart(document.getElementById("chartEsgoto"), {
+    type: "pie",
+    data: {
+      labels: dadosEsgoto.labels,
+      datasets: [{
+        data: dadosEsgoto.values,
+        backgroundColor: [verdeEsmeralda, verdeFloresta]
+      }]
+    },
+    options: {
+      plugins: {
+        legend: { labels: { color: "#ffffff" } }, 
+        title: { display: true, text: "Distribuição do Tipo de Esgoto", color: "#ffffff" }
+      }
+    }
+  });
+
+  new Chart(document.getElementById("chartLixo"), {
+    type: "bar",
+    data: {
+      labels: dadosLixo.labels,
+      datasets: [{
+        label: "Quantidade de Escolas",
+        data: dadosLixo.values,
+        backgroundColor: [verdeEsmeralda, verdeLimão, verdePrimavera]
+      }]
+    },
+    options: {
+      plugins: {
+        legend: { labels: { color: "#ffffff" } },
+        title: { display: true, text: "Serviço de Coleta e Reciclagem", color: "#ffffff" }
+      },
+      scales: {
+        x: { ticks: { color: "#ffffff" } }, 
+        y: { ticks: { color: "#ffffff" } }  
+      }
+    }
+  });
+
+  new Chart(document.getElementById("chartMunicipio"), {
+    type: "doughnut",
+    data: {
+      labels: dadosMunicipio.labels,
+      datasets: [{
+        data: dadosMunicipio.values,
+        backgroundColor: [verdeMusgo]
+      }]
+    },
+    options: {
+      plugins: {
+        legend: { labels: { color: "#ffffff" } },
+        title: { display: true, text: "Quantidade de Escolas por Município", color: "#ffffff" }
+      }
+    }
+  });
+</script>
+</body>
+</html>

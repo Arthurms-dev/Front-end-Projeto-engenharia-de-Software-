@@ -1,0 +1,162 @@
+:root {
+  --bg: #183018;
+  --surface: rgba(1, 68, 19, 0.867);
+  --border: #1f2937;
+  --text: #d1fae5;
+  --muted: #a7f3d0;
+  --primary: #10b981;
+  --secondary: #84cc16;
+  --accent: #22c55e;
+}
+
+* { 
+  box-sizing: border-box; 
+}
+
+html, body { 
+  margin: 0; 
+  padding: 0; 
+  background: var(--bg); color: var(--text); 
+  font-family: Inter, system-ui, Arial, sans-serif; 
+}
+a { 
+  color: var(--text); 
+  text-decoration: none; 
+}
+
+.container { 
+  max-width: 1024px; 
+  margin: 0 auto; 
+  padding: 16px; 
+}
+
+.header { 
+  border-bottom: 1px solid var(--border); 
+  background: var(--surface); 
+}
+
+.header .container { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  gap: 16px; 
+}
+
+.header nav a { 
+  margin-left: 12px; 
+  color: var(--muted); 
+}
+
+.header nav a:hover { 
+  color: var(--text); 
+}
+
+.hero { 
+  padding: 32px 16px; 
+}
+
+.hero h2 { 
+  margin-top: 0; 
+}
+
+.cta { 
+  display: flex; 
+  gap: 12px;
+  margin-top: 12px; 
+}
+
+.grid { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 16px; 
+}
+
+@media (max-width: 800px) 
+{ .grid 
+  { 
+  grid-template-columns: 1fr; 
+} 
+}
+
+.card {
+   background: var(--surface); 
+   border: 1px solid var(--border);
+    border-radius: 12px; 
+    padding: 16px; 
+  }
+
+.card h3 { 
+  margin-top: 0; 
+}
+
+.btn { 
+  display: inline-block; 
+  background: var(--primary); 
+  color: white; padding: 10px 14px; 
+  border-radius: 8px; 
+  border: none; 
+  cursor: pointer; 
+}
+
+.btn:hover { 
+  filter: brightness(1.1); 
+}
+
+.btn-secondary { 
+  background: var(--secondary); 
+  color: var(--text); 
+}
+
+.form-container { 
+  display: grid; 
+  place-items: center; 
+  min-height: 60vh; 
+}
+
+.form { 
+  width: 100%; 
+  max-width: 360px; 
+}
+
+.form label { 
+  display: grid; gap: 6px; 
+  margin-bottom: 12px; 
+}
+
+.form input { 
+  padding: 10px; 
+  border-radius: 8px; 
+  border: 1px solid var(--border); 
+  background: #0b1220; 
+  color: var(--text); 
+}
+
+.message { 
+  margin-top: 10px; 
+  color: var(--muted); 
+  min-height: 24px; 
+}
+
+.footer { 
+  border-top: 1px solid var(--border);
+  background: var(--surface); 
+  margin-top: 24px; 
+}
+
+.footer .container { 
+  padding: 16px; 
+  text-align: center; 
+}
+
+.controls { 
+  display: flex; 
+  gap: 12px; 
+  align-items: center; 
+  flex-wrap: wrap; 
+}
+
+.tittle-table{
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login • Saneamento Escolar Recife</title>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Login</h1>
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container form-container">
+    <form id="loginForm" class="card form">
+      <h2>Acesse sua conta</h2>
+      <label>
+        <span>Usuário</span>
+        <input type="text" name="username" placeholder="ex: gestor" required/>
+      </label>
+      <label>
+        <span>Senha</span>
+        <input type="password" name="password" placeholder="••••••••" required/>
+      </label>
+      <button class="btn" type="submit">Entrar</button>
+      <p id="loginMessage" class="message"></p>
+    </form>
+  </main>
+
+  <script src="./app.js"></script>
+  <script>
+    const form = document.getElementById('loginForm');
+    const message = document.getElementById('loginMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      message.textContent = '';
+      const data = Object.fromEntries(new FormData(form));
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(data)
+        });
+
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.message || 'Falha no login');
+        }
+
+        const { token } = await res.json();
+        localStorage.setItem('token', token);
+        message.textContent = 'Login realizado com sucesso. Redirecionando...';
+        setTimeout(() => window.location.href = 'dashboard.html', 600);
+      } catch (err) {
+        message.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>
